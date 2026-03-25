@@ -1,0 +1,17 @@
+{
+  "rate_limits_per_minute": {
+    "Starter": 60,
+    "Growth": 300,
+    "Premium": 1200,
+    "Enterprise": "custom_contract"
+  },
+  "webhook_retries": {
+    "max_attempts": 8,
+    "backoff_seconds": [30, 120, 600, 3600, 21600, 86400, 86400, 86400]
+  },
+  "export_jobs": {
+    "max_concurrent": 2,
+    "max_rows_per_job": 500000,
+    "note": "Larger exports require Solutions Architect approval and S3 signed URL flow."
+  }
+}

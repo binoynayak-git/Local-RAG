@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>iServe — Support knowledge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #080b10;
+      --bg-mid: #0e131c;
+      --surface: rgba(18, 24, 36, 0.72);
+      --surface-2: rgba(28, 38, 55, 0.55);
+      --border: rgba(120, 160, 210, 0.18);
+      --border-strong: rgba(100, 200, 255, 0.25);
+      --text: #eef3fb;
+      --muted: #8fa3c4;
+      --accent: #ff9f5a;
+      --accent-soft: rgba(255, 159, 90, 0.22);
+      --glow: rgba(255, 140, 90, 0.35);
+      --user-bubble: linear-gradient(145deg, #1c2838 0%, #152030 100%);
+      --bot-bubble: rgba(12, 18, 28, 0.92);
+      --danger: #ff7a8a;
+      --dot: #ffcf9f;
+      --radius: 20px;
+      --blur: 20px;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: "Source Sans 3", system-ui, sans-serif;
+      font-size: 16px;
+      color: var(--text);
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(ellipse 900px 500px at 15% -20%, rgba(255, 120, 80, 0.14), transparent 55%),
+        radial-gradient(ellipse 700px 450px at 95% 10%, rgba(80, 140, 255, 0.12), transparent 50%),
+        radial-gradient(ellipse 500px 400px at 50% 100%, rgba(80, 200, 180, 0.06), transparent 45%),
+        linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-mid) 100%);
+      min-height: 100vh;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+    .shell {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 1.15rem 2rem;
+      padding-top: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem 0;
+      margin: 0 -1.15rem;
+      padding-left: 1.15rem;
+      padding-right: 1.15rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(8, 11, 16, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .app-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      text-decoration: none;
+      color: inherit;
+      min-width: 0;
+    }
+    .app-brand:focus-visible {
+      outline: 2px solid rgba(96, 165, 250, 0.6);
+      outline-offset: 4px;
+      border-radius: 12px;
+    }
+    .app-logo {
+      flex-shrink: 0;
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      overflow: hidden;
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.12) inset,
+        0 10px 28px rgba(37, 99, 235, 0.28);
+    }
+    .app-logo svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .app-brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      min-width: 0;
+    }
+    .app-brand-name {
+      font-family: "Outfit", system-ui, sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      background: linear-gradient(105deg, #fff 0%, #c7d7f0 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .app-brand-tag {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: rgba(148, 163, 184, 0.9);
+      letter-spacing: 0.02em;
+    }
+    .profile-wrap {
+      position: relative;
+      flex-shrink: 0;
+    }
+    .profile-trigger {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.35rem 0.45rem 0.35rem 0.35rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.035);
+      cursor: pointer;
+      font: inherit;
+      color: inherit;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .profile-trigger:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+    .profile-trigger[aria-expanded="true"] {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(96, 165, 250, 0.35);
+    }
+    .profile-trigger:focus-visible {
+      outline: 2px solid rgba(96, 165, 250, 0.55);
+      outline-offset: 2px;
+    }
+    .profile-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-family: "Outfit", sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #e0e7ff;
+      background: linear-gradient(145deg, #4338ca 0%, #2563eb 50%, #0891b2 100%);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+    .profile-info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.12rem;
+      text-align: left;
+    }
+    .profile-name {
+      font-family: "Outfit", sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #f1f5f9;
+      max-width: 140px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .profile-role {
+      font-size: 0.72rem;
+      color: rgba(148, 163, 184, 0.95);
+    }
+    .profile-chevron {
+      width: 18px;
+      height: 18px;
+      color: rgba(148, 163, 184, 0.8);
+      transition: transform 0.2s ease;
+    }
+    .profile-trigger[aria-expanded="true"] .profile-chevron {
+      transform: rotate(180deg);
+    }
+    .profile-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      min-width: 220px;
+      padding: 0.4rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(17, 22, 32, 0.98);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      z-index: 50;
+    }
+    .profile-menu[hidden] {
+      display: none;
+    }
+    .profile-menu-header {
+      padding: 0.65rem 0.75rem 0.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      margin-bottom: 0.35rem;
+    }
+    .profile-menu-email {
+      font-size: 0.75rem;
+      color: rgba(148, 163, 184, 0.9);
+      word-break: break-all;
+    }
+    .profile-menu button {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      gap: 0.5rem;
+      padding: 0.55rem 0.65rem;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: #e2e8f0;
+      font: inherit;
+      font-size: 0.875rem;
+      cursor: pointer;
+      text-align: left;
+    }
+    .profile-menu button:hover {
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .profile-menu .danger:hover {
+      background: rgba(239, 68, 68, 0.12);
+      color: #fecaca;
+    }
+    .intro-banner {
+      padding: 0.2rem 0 0.15rem;
+      margin-top: 0.15rem;
+    }
+    .intro-banner p {
+      margin: 0;
+      color: rgba(148, 163, 184, 0.95);
+      font-size: 0.9375rem;
+      line-height: 1.55;
+    }
+    #chat {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      padding: 0.35rem 0.15rem;
+      max-height: min(62vh, 640px);
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+    #chat::-webkit-scrollbar { width: 7px; }
+    #chat::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 99px;
+    }
+    .msg {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      max-width: 94%;
+      animation: rise 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .msg.user { align-self: flex-end; align-items: flex-end; }
+    .msg.assistant { align-self: flex-start; align-items: flex-start; }
+    .msg-inner {
+      display: flex;
+      gap: 0.65rem;
+      align-items: flex-end;
+      max-width: 100%;
+    }
+    .msg.user .msg-inner { flex-direction: row-reverse; }
+    .avatar {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+    }
+    .msg.assistant .avatar {
+      background: linear-gradient(160deg, #2a3548, #1a2230);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+    .msg.user .avatar {
+      background: linear-gradient(160deg, #3d4f6e, #283548);
+      color: #c8d8f0;
+    }
+    .bubble-wrap { min-width: 0; flex: 1; }
+    .bubble {
+      padding: 0.85rem 1.05rem;
+      border-radius: 18px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 0.96rem;
+      position: relative;
+    }
+    .msg.user .bubble {
+      background: var(--user-bubble);
+      border: 1px solid rgba(100, 150, 220, 0.18);
+      border-bottom-right-radius: 6px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+    }
+    .msg.assistant .bubble {
+      background: var(--bot-bubble);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 6px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+    .msg.assistant .bubble::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 12px;
+      bottom: 12px;
+      width: 3px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, var(--accent), transparent);
+      opacity: 0.65;
+    }
+    .meta {
+      font-size: 0.72rem;
+      color: var(--muted);
+      padding: 0 0.2rem 0 2.55rem;
+      letter-spacing: 0.02em;
+    }
+    .msg.user .meta {
+      padding-right: 2.55rem;
+      padding-left: 0;
+      text-align: right;
+    }
+    .sources {
+      margin-top: 0.45rem;
+      margin-left: 2.55rem;
+      padding: 0.7rem 0.95rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      backdrop-filter: blur(12px);
+    }
+    .sources strong {
+      color: var(--text);
+      font-family: "Outfit", sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .sources ul { margin: 0.45rem 0 0; padding-left: 1.1rem; }
+    .sources li { margin-bottom: 0.35rem; }
+
+    /* Typing indicator */
+    .typing-indicator-msg .msg-inner { align-items: center; }
+    .typing-card {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem 1.1rem;
+      background: var(--bot-bubble);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      border-bottom-left-radius: 6px;
+      box-shadow: 0 8px 28px rgba(255, 120, 80, 0.08), 0 12px 32px rgba(0, 0, 0, 0.2);
+      animation: typing-glow 2.2s ease-in-out infinite;
+    }
+    @keyframes typing-glow {
+      0%, 100% { box-shadow: 0 8px 28px rgba(255, 120, 80, 0.06), 0 12px 32px rgba(0, 0, 0, 0.2); border-color: rgba(100, 200, 255, 0.22); }
+      50% { box-shadow: 0 8px 32px rgba(255, 159, 90, 0.14), 0 12px 36px rgba(0, 0, 0, 0.25); border-color: rgba(255, 159, 90, 0.35); }
+    }
+    .typing-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      min-width: 0;
+    }
+    .typing-label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: 0.01em;
+    }
+    .typing-hint {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .typing-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-left: 2px;
+      vertical-align: middle;
+    }
+    .typing-dots span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--dot);
+      opacity: 0.35;
+      animation: bounce-dot 1.25s ease-in-out infinite;
+      box-shadow: 0 0 8px rgba(255, 180, 120, 0.45);
+    }
+    .typing-dots span:nth-child(1) { animation-delay: 0ms; }
+    .typing-dots span:nth-child(2) { animation-delay: 160ms; }
+    .typing-dots span:nth-child(3) { animation-delay: 320ms; }
+    @keyframes bounce-dot {
+      0%, 80%, 100% { transform: translateY(0) scale(1); opacity: 0.35; }
+      40% { transform: translateY(-5px) scale(1.08); opacity: 1; }
+    }
+    .typing-ellipsis {
+      display: inline-flex;
+      gap: 1px;
+      margin-left: 2px;
+      font-weight: 700;
+    }
+    .typing-ellipsis span {
+      color: var(--accent);
+      animation: dotfade 1.15s ease-in-out infinite;
+    }
+    .typing-ellipsis span:nth-child(2) { animation-delay: 0.18s; }
+    .typing-ellipsis span:nth-child(3) { animation-delay: 0.36s; }
+    .typing-ellipsis span:nth-child(4) { animation-delay: 0.54s; }
+    @keyframes dotfade {
+      0%, 100% { opacity: 0.15; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-3px); }
+    }
+
+    .composer {
+      position: sticky;
+      bottom: 0;
+      padding-top: 0.5rem;
+      background: linear-gradient(180deg, transparent 0%, rgba(8, 11, 16, 0.92) 35%, var(--bg-deep) 100%);
+    }
+    .row {
+      display: flex;
+      gap: 0.55rem;
+      align-items: flex-end;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.45rem 0.55rem;
+      backdrop-filter: blur(var(--blur));
+      box-shadow: 0 -8px 40px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .row:focus-within {
+      border-color: rgba(255, 159, 90, 0.4);
+      box-shadow: 0 0 0 3px var(--accent-soft), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+    textarea {
+      flex: 1;
+      resize: none;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font: inherit;
+      min-height: 46px;
+      max-height: 160px;
+      padding: 0.55rem 0.5rem;
+      outline: none;
+    }
+    textarea::placeholder { color: rgba(143, 163, 196, 0.65); }
+    button[type="submit"] {
+      border: none;
+      border-radius: 14px;
+      padding: 0.6rem 1.15rem;
+      font-weight: 600;
+      font-family: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+      background: linear-gradient(135deg, #ffb380 0%, var(--accent) 45%, #e8743a 100%);
+      color: #1a0f08;
+      transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s;
+      box-shadow: 0 4px 20px var(--glow);
+    }
+    button[type="submit"]:hover:not(:disabled) {
+      filter: brightness(1.05);
+      transform: translateY(-2px);
+    }
+    button[type="submit"]:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+    button[type="submit"].loading {
+      position: relative;
+      color: transparent;
+      pointer-events: none;
+    }
+    button[type="submit"].loading::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(26, 15, 8, 0.25);
+      border-top-color: #1a0f08;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .err {
+      color: var(--danger);
+      font-size: 0.84rem;
+      padding: 0.35rem 0.5rem 0;
+    }
+    @media (max-width: 520px) {
+      .sources { margin-left: 0; }
+      .meta { padding-left: 0.2rem; }
+      .msg.user .meta { padding-right: 0.2rem; }
+      .profile-info { display: none; }
+      .profile-trigger { padding-right: 0.35rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="app-header">
+      <a class="app-brand" href="#" id="app-brand-link" aria-label="iServe home">
+        <div class="app-logo" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="iserve-mark" x1="6" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#38bdf8"/>
+                <stop offset="0.45" stop-color="#3b82f6"/>
+                <stop offset="1" stop-color="#6366f1"/>
+              </linearGradient>
+            </defs>
+            <rect width="40" height="40" rx="11" fill="url(#iserve-mark)"/>
+            <circle cx="20" cy="11" r="3" fill="white" fill-opacity="0.95"/>
+            <path d="M20 14.5 v16.5" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-opacity="0.95"/>
+            <path d="M11.5 31.5 c2.8 2.2 6.3 3.4 8.5 3.5 c2.2 0 8.3-1.5 8.5-3.5" stroke="white" stroke-opacity="0.75" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+        <div class="app-brand-text">
+          <span class="app-brand-name">iServe</span>
+          <span class="app-brand-tag">Support knowledge</span>
+        </div>
+      </a>
+      <div class="profile-wrap">
+        <button type="button" class="profile-trigger" id="profile-trigger" aria-expanded="false" aria-haspopup="true" aria-controls="profile-menu">
+          <span class="profile-avatar" aria-hidden="true">AR</span>
+          <span class="profile-info">
+            <span class="profile-name">Alex Rivera</span>
+            <span class="profile-role">Signed in · Support</span>
+          </span>
+          <svg class="profile-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="profile-menu" id="profile-menu" role="menu" hidden>
+          <div class="profile-menu-header">
+            <div class="profile-menu-email">alex.rivera@company.org</div>
+          </div>
+          <button type="button" role="menuitem">My profile</button>
+          <button type="button" role="menuitem">Preferences</button>
+          <button type="button" role="menuitem" class="danger" id="profile-signout">Sign out</button>
+        </div>
+      </div>
+    </header>
+    <section class="intro-banner">
+      <p>Type a question the way you’d ask a teammate. Answers come from your team’s internal guides and reference notes.</p>
+    </section>
+    <div id="chat" aria-live="polite" aria-busy="false"></div>
+    <div class="composer">
+      <form id="form" class="row">
+        <textarea id="input" rows="1" placeholder="e.g. What’s the first-response SLA for Premium tickets?" autocomplete="off"></textarea>
+        <button type="submit" id="send">Send</button>
+      </form>
+      <div id="error" class="err" role="status"></div>
+    </div>
+  </div>
+  <script>
+    const chat = document.getElementById("chat");
+    const form = document.getElementById("form");
+    const input = document.getElementById("input");
+    const send = document.getElementById("send");
+    const errorEl = document.getElementById("error");
+    const profileTrigger = document.getElementById("profile-trigger");
+    const profileMenu = document.getElementById("profile-menu");
+    const appBrandLink = document.getElementById("app-brand-link");
+
+    function closeProfileMenu() {
+      profileMenu.hidden = true;
+      profileTrigger.setAttribute("aria-expanded", "false");
+    }
+
+    function toggleProfileMenu() {
+      const open = profileMenu.hidden;
+      profileMenu.hidden = !open;
+      profileTrigger.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+
+    appBrandLink.addEventListener("click", (e) => e.preventDefault());
+
+    profileTrigger.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleProfileMenu();
+    });
+
+    document.addEventListener("click", () => {
+      if (!profileMenu.hidden) closeProfileMenu();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeProfileMenu();
+    });
+
+    profileMenu.querySelectorAll('button[role="menuitem"]').forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        closeProfileMenu();
+        if (btn.id === "profile-signout") {
+          window.alert("Sign out is a UI preview. Wire this button to your SSO or auth API when ready.");
+        }
+      });
+    });
+
+    function scrollChat() {
+      chat.scrollTo({ top: chat.scrollHeight, behavior: "smooth" });
+    }
+
+    function setChatBusy(busy) {
+      chat.setAttribute("aria-busy", busy ? "true" : "false");
+    }
+
+    function addMessage(role, text, extra = null) {
+      const wrap = document.createElement("div");
+      wrap.className = "msg " + role;
+      const inner = document.createElement("div");
+      inner.className = "msg-inner";
+      const av = document.createElement("div");
+      av.className = "avatar";
+      av.setAttribute("aria-hidden", "true");
+      av.textContent = role === "user" ? "You" : "AI";
+      const bw = document.createElement("div");
+      bw.className = "bubble-wrap";
+      const bubble = document.createElement("div");
+      bubble.className = "bubble";
+      bubble.textContent = text;
+      bw.appendChild(bubble);
+      inner.appendChild(av);
+      inner.appendChild(bw);
+      wrap.appendChild(inner);
+      if (extra) {
+        const meta = document.createElement("div");
+        meta.className = "meta";
+        meta.textContent = extra;
+        wrap.appendChild(meta);
+      }
+      chat.appendChild(wrap);
+      scrollChat();
+    }
+
+    function showTypingIndicator() {
+      const wrap = document.createElement("div");
+      wrap.className = "msg assistant typing-indicator-msg";
+      wrap.dataset.typing = "1";
+      wrap.innerHTML = `
+        <div class="msg-inner">
+          <div class="avatar" aria-hidden="true">AI</div>
+          <div class="bubble-wrap">
+            <div class="typing-card" role="status" aria-live="polite">
+              <div class="typing-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="typing-copy">
+                <div class="typing-label">iServe is typing<span class="typing-ellipsis" aria-hidden="true"><span>.</span><span>.</span><span>.</span><span>.</span></span></div>
+                <div class="typing-hint">Searching your guides and drafting a reply</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      chat.appendChild(wrap);
+      scrollChat();
+      return wrap;
+    }
+
+    function removeTypingIndicator(el) {
+      if (el && el.parentNode) el.parentNode.removeChild(el);
+    }
+
+    function renderSources(answer, sources, backend) {
+      const wrap = document.createElement("div");
+      wrap.className = "msg assistant";
+      const inner = document.createElement("div");
+      inner.className = "msg-inner";
+      const av = document.createElement("div");
+      av.className = "avatar";
+      av.setAttribute("aria-hidden", "true");
+      av.textContent = "AI";
+      const bw = document.createElement("div");
+      bw.className = "bubble-wrap";
+      const bubble = document.createElement("div");
+      bubble.className = "bubble";
+      bubble.textContent = answer;
+      bw.appendChild(bubble);
+      inner.appendChild(av);
+      inner.appendChild(bw);
+      wrap.appendChild(inner);
+      const meta = document.createElement("div");
+      meta.className = "meta";
+      meta.textContent = "Model: " + backend;
+      wrap.appendChild(meta);
+      if (sources && sources.length) {
+        const items = sources.map((s, i) => {
+          const label = (s.filename || s.source || "doc") + (s.kind ? " (" + s.kind + ")" : "");
+          return "<li><strong>" + (i + 1) + ".</strong> " + label + " — " + escapeHtml(s.preview || "") + "</li>";
+        }).join("");
+        const div = document.createElement("div");
+        div.className = "sources";
+        div.innerHTML = "<strong>Sources</strong><ul>" + items + "</ul>";
+        wrap.appendChild(div);
+      }
+      chat.appendChild(wrap);
+      scrollChat();
+    }
+
+    function escapeHtml(s) {
+      return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errorEl.textContent = "";
+      const text = input.value.trim();
+      if (!text) return;
+      addMessage("user", text);
+      input.value = "";
+      input.style.height = "auto";
+      send.disabled = true;
+      send.classList.add("loading");
+      setChatBusy(true);
+      const typingEl = showTypingIndicator();
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: text }),
+        });
+        if (!res.ok) throw new Error(await res.text());
+        const data = await res.json();
+        removeTypingIndicator(typingEl);
+        renderSources(data.answer, data.sources, data.backend);
+      } catch (err) {
+        removeTypingIndicator(typingEl);
+        errorEl.textContent = "Request failed — is the API running? " + err.message;
+      } finally {
+        send.disabled = false;
+        send.classList.remove("loading");
+        setChatBusy(false);
+        input.focus();
+      }
+    });
+
+    input.addEventListener("input", () => {
+      input.style.height = "auto";
+      input.style.height = Math.min(input.scrollHeight, 160) + "px";
+    });
+
+    addMessage(
+      "assistant",
+      "Hi — I’m iServe. I help you find answers from your support knowledge base. Ask in your own words and I’ll look for the best match.",
+      "Replies can take a few moments while I search your guides."
+    );
+  </script>
+</body>
+</html>

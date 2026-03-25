@@ -1,0 +1,5 @@
+tier,max_seats,included_api_units_monthly,data_retention_days,sandbox_enabled
+Starter,10,250000,30,false
+Growth,50,2000000,90,true
+Premium,200,10000000,365,true
+Enterprise,custom,custom,2555,true

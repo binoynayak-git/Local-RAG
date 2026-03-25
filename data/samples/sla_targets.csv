@@ -1,0 +1,7 @@
+tier,channel,target_first_response,target_resolution_note
+Standard,ticket,24 business hours,Best-effort; upgrade path in account_tiers
+Standard,chat,15 minutes queue time during business hours,Use macro CHAT-SLA-STD
+Premium,ticket,4 business hours,Page on-call if breached twice same week
+Premium,chat,5 minutes queue time 24x7,P1 chat template required
+Enterprise,ticket,1 business hour,Named CSM cc’d on every public reply
+Enterprise,dedicated_slack,30 minutes,Engineer may join thread same day for sev-2+

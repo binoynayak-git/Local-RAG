@@ -1,0 +1,14 @@
+INTERNAL FAQ — paste-ready replies for common spikes
+
+Q: Customer says "API returns 429 too often"
+A: Check account tier rate limits in integration_limits.json. Suggest batching, backoff with jitter, or upgrade path from account_tiers.csv. If limits look wrong, escalate to Platform with HAR + timestamp range.
+
+Q: "Webhook not firing"
+A: Confirm endpoint returns 2xx within 10s, TLS 1.2+, and subscription secret matches dashboard. Ask for delivery UUID from Webhooks tab; if missing, repro with curl example from docs snippet in Slack #api-support.
+
+Q: "Invoice PDF missing VAT line"
+A: Applies only to EU entities. Verify billing country on account; if correct, file under FIN-INV with last 3 invoice IDs. Do not promise timelines—use macro INV-VAT-ACK.
+
+Q: User locked after SSO change
+A: If IdP certificate rotated, customer must re-upload metadata. Clear device sessions from Admin > Sessions. P1 if >50 users affected—page Identity on-call.
+
